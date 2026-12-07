@@ -451,6 +451,9 @@ p{margin:0}ul,ol{margin:0;padding:0;list-style:none}a{color:inherit}
 
   var q=document.getElementById('q'),items=[].slice.call(document.querySelectorAll('#roll li')),shown=document.getElementById('shown'),none=document.getElementById('none');
   function norm(s){return s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
+  var roll=document.getElementById('roll');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  if(window.fetch&&location.hostname.indexOf('github.io')>-1){fetch('https://wknvhywjvknaduwcoytk.supabase.co/rest/v1/insulation_students?select=name,uni_id&order=pos,id',{headers:{apikey:'sb_publishable_fOGT39oRd48HSPgFlgN9gA_pagYCzH7'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.length)return;roll.innerHTML=d.map(function(x){return'<li><span>'+esc(x.name)+'</span><b>'+esc(x.uni_id||'')+'</b></li>'}).join('');items=[].slice.call(roll.querySelectorAll('li'));shown.textContent=items.length;q.value=''}).catch(function(){})}
   q.addEventListener('input',function(){var k=norm(q.value),n=0;items.forEach(function(li){var ok=!k||norm(li.textContent).indexOf(k)>-1;li.hidden=!ok;if(ok)n++});shown.textContent=n;none.hidden=n>0});
 })();
 </script>
